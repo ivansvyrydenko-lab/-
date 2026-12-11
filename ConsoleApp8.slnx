@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ConsoleApp10/ConsoleApp10.csproj" />
+  <Project Path="ConsoleApp11/ConsoleApp11.csproj" />
   <Project Path="ConsoleApp8/ConsoleApp8.csproj" />
 </Solution>
