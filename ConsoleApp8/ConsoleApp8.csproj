@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="C:\Users\Ivan\Desktop\lab_07.cs" Link="lab_07.cs" />
+  </ItemGroup>
+
 </Project>
