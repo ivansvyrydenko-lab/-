@@ -47,7 +47,6 @@ namespace TechRepairService
             }
         }
 
-
         static void ShowMenu()
         {
             Console.Clear();
@@ -80,7 +79,6 @@ namespace TechRepairService
             Console.WriteLine(" - IsCompleted (bool) — статус готовності ремонту");
         }
 
-
         static double CalculateRepairCost(double hours, double rate, double partsCost)
         {
             return hours * rate + partsCost;
@@ -94,7 +92,6 @@ namespace TechRepairService
             }
             return (double)completedOrders / maxCapacity * 100.0;
         }
-
 
         static void HandleSingleRepairCalculation()
         {
@@ -155,15 +152,19 @@ namespace TechRepairService
             Console.WriteLine("| День тижня   | Замовлень | Завантаженість (%)         |");
             Console.WriteLine("---------------------------------------------------------");
 
+            double totalPercent = 0;
+
             for (int i = 0; i < count; i++)
             {
                 double percent = CalculateWorkloadPercent(orders[i], maxCapacity);
+                totalPercent += percent;
                 Console.WriteLine($"| {days[i],-12} | {orders[i],9} | {percent,25:F1}% |");
             }
 
             Console.WriteLine("---------------------------------------------------------");
+            double avgPercent = count > 0 ? totalPercent / count : 0;
+            Console.WriteLine($"Середня завантаженість за період: {avgPercent:F1}%");
         }
-
 
         static double ReadDouble(string prompt, double min, double max)
         {
