@@ -7,11 +7,9 @@ namespace TechRepairServiceLab9
     {
         static void Main(string[] args)
         {
-            // Налаштування кодування для коректного відображення української мови
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
 
-            // Рівень А (п. 1): Оголошення масиву на 100 елементів та лічильника у Main
             const int Capacity = 100;
             double[] repairCosts = new double[Capacity];
             int count = 0;
@@ -35,14 +33,12 @@ namespace TechRepairServiceLab9
                 switch (choice)
                 {
                     case "1":
-                        // Збір введення відбувається виключно в Main
                         Console.Write("Введіть вартість ремонту (грн): ");
                         if (double.TryParse(Console.ReadLine(), out double newCost) && newCost > 0)
                         {
                             int countBefore = count;
                             AddRepairCost(repairCosts, ref count, newCost, Capacity);
 
-                            // Перевірка, що лічильник у Main змінився (Рівень А.1)
                             if (count > countBefore)
                             {
                                 Console.WriteLine($"Успішно додано! Кількість записів у Main змінилася: {countBefore} -> {count}.");
@@ -59,9 +55,7 @@ namespace TechRepairServiceLab9
                         break;
 
                     case "3":
-                        // Отримуємо суму і середнє через out
                         CalculateStatistics(repairCosts, count, out double totalSum, out double averageCost);
-                        // Отримуємо максимальну вартість та її індекс через out (Рівень А.3)
                         bool hasMax = FindMaxRepairCost(repairCosts, count, out double maxCost, out int maxIndex);
 
                         Console.WriteLine("--- Статистика сервісу ремонту ---");
@@ -89,7 +83,6 @@ namespace TechRepairServiceLab9
                         Console.Write($"Введіть номер ремонту для видалення (від 1 до {count}): ");
                         if (int.TryParse(Console.ReadLine(), out int recordNumber))
                         {
-                            // Користувач бачить нумерацію з 1, тому передаємо індекс (recordNumber - 1)
                             RemoveAt(repairCosts, ref count, recordNumber - 1);
                         }
                         else
@@ -99,7 +92,6 @@ namespace TechRepairServiceLab9
                         break;
 
                     case "5":
-                        // Демонстрація різниці між передаванням за значенням та за посиланням (Рівень А.4)
                         RunExperiment();
                         break;
 
@@ -127,7 +119,7 @@ namespace TechRepairServiceLab9
             }
 
             values[count] = newValue;
-            count++; // Зміна відобразиться у змінній count в методі Main
+            count++;
         }
 
         /// <summary>
@@ -159,7 +151,6 @@ namespace TechRepairServiceLab9
         {
             if (count <= 0)
             {
-                // Метод зобов'язаний присвоїти значення out-параметрам перед виходом
                 maxValue = 0;
                 maxIndex = -1;
                 return false;
@@ -207,13 +198,11 @@ namespace TechRepairServiceLab9
 
             double removedPrice = values[index];
 
-            // Зсуваємо елементи вліво, починаючи з видаленого індексу
             for (int i = index; i < count - 1; i++)
             {
                 values[i] = values[i + 1];
             }
 
-            // Очищаємо останній дубльований елемент і зменшуємо лічильник
             values[count - 1] = 0;
             count--;
 
@@ -227,26 +216,22 @@ namespace TechRepairServiceLab9
         {
             Console.WriteLine("--- ДОСЛІД: Значимий тип (int) vs Посилальний тип (масив) ---");
 
-            // 1. Значимий тип
             int diagnosticsFee = 300;
             Console.WriteLine($"[Значимий тип] До виклику методу: diagnosticsFee = {diagnosticsFee} грн");
             TryIncreaseFeeByValue(diagnosticsFee);
             Console.WriteLine($"[Значимий тип] Після виклику методу: diagnosticsFee = {diagnosticsFee} грн (не змінилося!)\n");
 
-            // 2. Посилальний тип
             int[] partsPrices = { 500, 1200, 850 };
             Console.WriteLine($"[Посилальний тип] До виклику методу: partsPrices[0] = {partsPrices[0]} грн");
             IncreaseFirstPartPrice(partsPrices);
             Console.WriteLine($"[Посилальний тип] Після виклику методу: partsPrices[0] = {partsPrices[0]} грн (змінилося!)");
         }
 
-        // Намагається змінити int без ref (працює з копією)
         static void TryIncreaseFeeByValue(int fee)
         {
             fee += 200;
         }
 
-        // Змінює перший елемент масиву (працює за копією адреси того самого масиву)
         static void IncreaseFirstPartPrice(int[] prices)
         {
             if (prices.Length > 0)
